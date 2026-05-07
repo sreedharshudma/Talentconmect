@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF6B9D">
+    <title>Talent Connect ✨ | Shop</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <nav id="main-nav">
+        <a href="#home" class="logo">Talent Connect ✨</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+        </div>
+        <div class="nav-icons">
+            <i class="ri-file-list-3-line" onclick="location.hash='#myorders'" title="My Orders"></i>
+            <i class="ri-shopping-cart-2-line" onclick="location.hash='#cart'"><span class="badge" id="cart-badge">0</span></i>
+            </div>
+    </nav>
+
+    <div id="app">
+        <main id="view-home" class="view">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Your Cute Life<br>Starts Here 🌸</h1>
+                    <button class="btn" onclick="location.hash='#shop'">Shop Now</button>
+                </div>
+                <img src="https://cdn-icons-png.flaticon.com/512/4341/4341130.png" class="hero-img">
+            </section>
+            <h2 class="section-title">✨ Featured Products</h2>
+            <div class="grid" id="featured-grid"></div>
+        </main>
+
+        <main id="view-shop" class="view">
+            <h2 class="section-title">🛍️ All Products</h2>
+            <div class="grid" id="shop-grid"></div>
+        </main>
+
+        <main id="view-cart" class="view">
+            <h2 class="section-title">🛒 Your Cart</h2>
+            <div id="cart-container" class="cart-container-layout"></div>
+        </main>
+
+        <main id="view-checkout" class="view">
+            <h2 class="section-title">📦 Secure Checkout</h2>
+            <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; box-shadow: var(--shadow);">
+                <form id="checkout-form" onsubmit="processCheckout(event)" style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="text" id="c-name" placeholder="Full Name" required style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; outline: none;">
+                    <input type="tel" id="c-phone" placeholder="Phone Number" required style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; outline: none;">
+                    <textarea id="c-address" placeholder="Complete Delivery Address (Door No, Street, City, Pincode)" required rows="3" style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; outline: none;"></textarea>
+                    
+                    <h3 style="margin-top: 10px;">Payment Method</h3>
+                    <select id="c-method" onchange="toggleUPI()" style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; outline: none;">
+                        <option value="COD">Cash on Delivery (COD)</option>
+                        <option value="UPI">UPI Payment (QR Code)</option>
+                    </select>
+
+                    <div id="upi-section" style="display: none; text-align: center; margin-top: 15px; background: #f9f9f9; padding: 20px; border-radius: 15px;">
+                        <p>Scan with any UPI App (GPay, PhonePe, Paytm)</p>
+                        <img id="upi-qr" src="" alt="UPI QR Code" style="margin: 15px auto; width: 200px; height: 200px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <p style="font-size: 0.9rem; color: var(--primary); font-weight: bold;">UPI ID: sreedharsh6238xby@fam</p>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">*Please complete payment before placing order</p>
+                    </div>
+
+                    <h3 style="text-align: right; margin-top: 10px;" id="checkout-total">Total: ₹0</h3>
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem; padding: 15px;">Place Order 💖</button>
+                </form>
+            </div>
+        </main>
+
+        <main id="view-myorders" class="view">
+            <h2 class="section-title">📦 My Orders</h2>
+            <div id="myorders-container" style="max-width: 800px; margin: 0 auto;"></div>
+        </main>
+
+        <main id="view-product" class="view">
+            <div id="product-details-container" style="max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; box-shadow: var(--shadow);">
+                </div>
+        </main>
+
+        <main id="view-admin" class="view">
+            <div class="admin-sidebar">
+                <h2>Talent Admin</h2>
+                <ul class="admin-nav">
+                    <li onclick="adminTab('dashboard')">📊 Dashboard</li>
+                    <li onclick="adminTab('orders')">🛒 Orders</li>
+                    <li onclick="adminTab('categories')">🗂️ Categories</li>
+                    <li onclick="adminTab('products')">📦 Products</li>
+                    <li onclick="logoutAdmin()">🚪 Logout</li>
+                </ul>
+            </div>
+            <div class="admin-content" id="admin-content"></div>
+        </main>
+
+        <footer id="main-footer">
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div class="social-links">
+                    <a href="#" target="_blank" title="Instagram"><i class="ri-instagram-line"></i></a>
+                    <a href="#" target="_blank" title="Pinterest"><i class="ri-pinterest-line"></i></a>
+                    <a href="#" target="_blank" title="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+                </div>
+                <p>&copy; 2026 Talent Connect <span onclick="adminLogin()" style="cursor: pointer;" title="Secret Login">✨</span>. All Rights Reserved.</p>
+                <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">Made with 💕 in Kerala</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    
+    <script>
+        window.addEventListener('hashchange', handleRoute);
+        handleRoute(); 
+    </script>
+</body>
+</html>
